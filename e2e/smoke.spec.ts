@@ -1,7 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 
-// A post that contains both a Mermaid diagram and regular code blocks.
-const DIAGRAM_POST = 'blog/hibernate-vs-jpa-complete-guide/';
+// A published post with regular code blocks. No published post has a Mermaid diagram right
+// now (the ones that did are drafts), so the diagram checks are off until one is published.
+const CODE_POST = 'blog/airflow-dags-operators/';
 
 // Fails the test on uncaught page errors and on any failed same-origin request
 // (e.g. an asset URL that ignores the deploy base path).
@@ -24,28 +25,23 @@ test('home page loads without errors or broken assets', async ({ page, baseURL }
   expect(failures).toEqual([]);
 });
 
-test('blog post renders Mermaid diagrams and code toolbars', async ({ page, baseURL }) => {
+test('blog post renders code toolbars', async ({ page, baseURL }) => {
   const failures = trackFailures(page, baseURL!);
-  await page.goto(DIAGRAM_POST, { waitUntil: 'networkidle' });
-
-  await expect(page.locator('.mermaid svg').first()).toBeVisible();
-  await expect(page.locator('pre[data-language="mermaid"]')).toHaveCount(0);
+  await page.goto(CODE_POST, { waitUntil: 'networkidle' });
 
   const codeBlocks = await page.locator('.blog-content pre').count();
   expect(codeBlocks).toBeGreaterThan(0);
   await expect(page.locator('.code-toolbar')).toHaveCount(codeBlocks);
-  await expect(page.locator('.code-lang', { hasText: /^mermaid$/ })).toHaveCount(0);
   expect(failures).toEqual([]);
 });
 
-test('code toolbars and diagrams survive view-transition navigation', async ({ page }) => {
+test('code toolbars survive view-transition navigation', async ({ page }) => {
   await page.goto('blog/', { waitUntil: 'networkidle' });
   // The index is paginated, so narrow it down to the post before clicking through.
-  await page.getByLabel('Search posts').fill('hibernate jpa');
-  await page.locator(`a[href$="${DIAGRAM_POST.replace(/\/$/, '')}"]`).first().click();
-  await page.waitForURL(`**/${DIAGRAM_POST.replace(/\/$/, '')}**`);
+  await page.getByLabel('Search posts').fill('airflow dags operators');
+  await page.locator(`a[href$="${CODE_POST.replace(/\/$/, '')}"]`).first().click();
+  await page.waitForURL(`**/${CODE_POST.replace(/\/$/, '')}**`);
 
-  await expect(page.locator('.mermaid svg').first()).toBeVisible();
   await expect(page.locator('.code-toolbar').first()).toBeVisible();
 });
 
@@ -172,7 +168,7 @@ test('blog index paginates, keeps the page in the URL and resets it on filter', 
 
 test('nav wraps on a 360px screen without horizontal scrolling', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
-  for (const route of ['./', 'blog/', 'blog/hibernate-vs-jpa-complete-guide/', 'contact/']) {
+  for (const route of ['./', 'blog/', CODE_POST, 'contact/']) {
     await page.goto(route, { waitUntil: 'networkidle' });
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, route).toBeLessThanOrEqual(0);
