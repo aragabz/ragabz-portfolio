@@ -130,9 +130,9 @@ test('blog index filters by search and topic, and shows the empty state', async 
   const all = await page.locator('[data-post]').count();
   await expect(count).toContainText(`${all} posts`);
 
-  const rust = page.getByRole('button', { name: 'Systems Programming' });
-  await rust.click();
-  await expect(rust).toHaveAttribute('aria-pressed', 'true');
+  const topic = page.getByRole('button', { name: 'Android', exact: true });
+  await topic.click();
+  await expect(topic).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: 'all posts' })).toHaveAttribute('aria-pressed', 'false');
   await expect(count).toContainText(`of ${all} posts`);
 
