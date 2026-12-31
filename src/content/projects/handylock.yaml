@@ -1,0 +1,23 @@
+title: "Handy Lock"
+description: "An Android app lock that puts the apps you choose behind your fingerprint, face or PIN, built with Kotlin and Jetpack Compose, with no internet permission, no accessibility service and nothing leaving the phone."
+overview: "Handy Lock covers the apps you pick, such as Photos, Messages or Banking, and asks for your fingerprint or face through Android's own biometric prompt, with a PIN as backup. A foreground service reads Android's usage events to notice when a locked app opens and puts the lock screen in front of it. Unlike most app lockers, it gets by without an AccessibilityService or QUERY_ALL_PACKAGES, and it has no internet permission, accounts, ads or analytics."
+status: "In development"
+year: 2026
+features:
+  - "Fingerprint or face unlock through BiometricPrompt, with a PIN as backup"
+  - "Ask again every time, after 1 minute away, or after the screen turns off"
+  - "Wrong PINs are slowed down with waits that grow up to 15 minutes and survive a restart"
+  - "Guided setup for usage access, display over other apps and battery settings"
+  - "No internet permission, no AccessibilityService, no QUERY_ALL_PACKAGES"
+  - "Lock rules, event handling and PIN logic kept free of Android types and unit-tested"
+tech:
+  - Kotlin
+  - Jetpack Compose
+  - BiometricPrompt
+  - Foreground Service
+  - UsageStatsManager
+github: "https://github.com/aragabz/handylock"
+category: "Open Source"
+featured: true
+image: "/images/projects/handylock-cover.jpg"
+order: 3
