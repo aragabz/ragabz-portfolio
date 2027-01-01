@@ -28,11 +28,6 @@ export const proud: ProudItem[] = [
     stakes: 'One Kotlin codebase running on both phones and Android TV, so features shipped to both at once.',
   },
   {
-    where: 'VOIS',
-    headline: '−45% response time',
-    stakes: 'Profiled the Spring Boot services, fixed the slow queries, and added caching where it paid off.',
-  },
-  {
     where: 'Euroleague',
     headline: '−80% bugs',
     stakes: 'Rebuilt the app on MVVM, so fixes stopped breaking other screens.',
@@ -41,11 +36,5 @@ export const proud: ProudItem[] = [
     where: 'Doctori',
     headline: '99.9% uptime',
     stakes: 'Video consultations that real doctors and patients relied on.',
-  },
-  {
-    // TODO(Ahmed): replace both placeholders.
-    where: 'VOIS',
-    headline: 'Mentored [N] engineers',
-    stakes: '[one line on impact]',
   },
 ];
